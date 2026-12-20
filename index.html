@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>अपना डिजिटल टूलबॉक्स - All-in-One हिंदी टूल्स</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; }
+        header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; padding: 18px 15px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        header h1 { font-size: 1.4rem; font-weight: 700; }
+        header p { font-size: 0.85rem; opacity: 0.9; }
+        .container { max-width: 900px; margin: 0 auto; padding: 15px; }
+        .ad-box { background: #e2e8f0; border: 2px dashed #94a3b8; border-radius: 10px; padding: 15px; text-align: center; color: #475569; font-size: 0.85rem; margin: 15px 0; }
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; margin-top: 15px; }
+        .tool-card { background: var(--card); border-radius: 14px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid var(--border); cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 15px; }
+        .tool-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(37,99,235,0.15); border-color: var(--primary); }
+        .tool-icon { font-size: 2rem; background: #eff6ff; width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .tool-info h3 { font-size: 1.05rem; color: var(--text); margin-bottom: 4px; }
+        .tool-info p { font-size: 0.82rem; color: var(--muted); }
+        .tool-section { display: none; background: var(--card); border-radius: 16px; padding: 20px; margin-top: 15px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); border: 1px solid var(--border); }
+        .tool-section.active { display: block; }
+        .back-btn { background: #e2e8f0; color: var(--text); border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; margin-bottom: 15px; }
+        .section-title { font-size: 1.2rem; margin-bottom: 15px; color: var(--primary-dark); border-bottom: 2px solid #eff6ff; padding-bottom: 8px; }
+        .form-group { margin-bottom: 14px; }
+        label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
+        input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
+        .btn { background: var(--primary); color: white; border: none; padding: 11px 18px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; width: 100%; margin-top: 8px; }
+        .btn-success { background: var(--success); }
+        .result-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 15px; margin-top: 15px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+        th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+        th { background: #eff6ff; }
+        canvas { max-width: 100%; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); margin-top: 10px; }
+        .mic-btn { width: 80px; height: 80px; border-radius: 50%; border: none; background: #ef4444; color: white; font-size: 2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; margin: 15px auto; }
+        .mic-btn.listening { background: #16a34a; }
+        footer { text-align: center; padding: 20px; margin-top: 30px; background: #1e293b; color: #f8fafc; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🇮🇳 अपना डिजिटल टूलबॉक्स</h1>
+    <p>रोज़मर्रा के ज़रूरी कामों के लिए 5 आसान हिंदी टूल्स</p>
+</header>
+
+<div class="container">
+    <div class="ad-box">📢 विज्ञापन स्थान (Google AdSense Top Banner)</div>
+
+    <div id="home-menu">
+        <div class="tools-grid">
+            <div class="tool-card" onclick="openTool('land-tool')">
+                <div class="tool-icon">🌾</div>
+                <div class="tool-info"><h3>जमीन कैलकुलेटर</h3><p>बीघा, कट्ठा, धुर, डिसमिल व कीमत निकालें</p></div>
+            </div>
+            <div class="tool-card" onclick="openTool('bill-tool')">
+                <div class="tool-icon">🧾</div>
+                <div class="tool-info"><h3>दुकानदार बिल मेकर</h3><p>तुरंत रसीद बनाएं और इमेज डाउनलोड करें</p></div>
+            </div>
+            <div class="tool-card" onclick="openTool('photo-tool')">
+                <div class="tool-icon">📸</div>
+                <div class="tool-info"><h3>फॉर्म फोटो रिसाइज़र</h3><p>फोटो (20-50KB) व साइन (10-20KB) बनाएं</p></div>
+            </div>
+            <div class="tool-card" onclick="openTool('card-tool')">
+                <div class="tool-icon">💌</div>
+                <div class="tool-info"><h3>हिंदी निमंत्रण कार्ड</h3><p>शादी व गृह प्रवेश का सुंदर कार्ड बनाएं</p></div>
+            </div>
+            <div class="tool-card" onclick="openTool('voice-tool')">
+                <div class="tool-icon">🎙️</div>
+                <div class="tool-info"><h3>बोलकर हिंदी लिखें</h3><p>माइक दबाएं, बोलें और WhatsApp पर भेजें</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="land-tool" class="tool-section">
+        <button class="back-btn" onclick="goHome()">← सभी टूल्स पर जाएं</button>
+        <h2 class="section-title">🌾 जमीन कैलकुलेटर (बिहार/यूपी स्पेशल)</h2>
+        <div class="form-group">
+            <label>1 कट्ठा में कितने वर्ग फीट (Sq. Ft.) होते हैं?</label>
+            <select id="katha-sqft">
+                <option value="1361.25">1361.25 Sq.Ft (पटना / मगध / सामान्य मानक)</option>
+                <option value="1742.4">1742.40 Sq.Ft (मुजफ्फरपुर / तिरहुत क्षेत्र)</option>
+                <option value="720">720 Sq.Ft (भागलपुर क्षेत्र)</option>
+                <option value="1901.25">1901.25 Sq.Ft (दरभंगा / मिथिला क्षेत्र)</option>
+            </select>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group"><label>मात्रा डालें</label><input type="number" id="land-val" value="1" step="any"></div>
+            <div class="form-group">
+                <label>इकाई चुनें</label>
+                <select id="land-unit">
+                    <option value="katha">कट्ठा (Katha)</option>
+                    <option value="bigha">बीघा (Bigha)</option>
+                    <option value="dhur">धुर (Dhur)</option>
+                    <option value="decimal">डिसमिल (Decimal)</option>
+                    <option value="sqft">वर्ग फीट (Sq. Ft.)</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group"><label>प्रति कट्ठा कीमत (₹ में - वैकल्पिक)</label><input type="number" id="land-rate" placeholder="जैसे: 500000"></div>
+        <button class="btn" onclick="calcLand()">हिसाब निकालें</button>
+        <div id="land-result" class="result-box" style="display:none;"></div>
+    </div>
+
+    <div id="bill-tool" class="tool-section">
+        <button class="back-btn" onclick="goHome()">← सभी टूल्स पर जाएं</button>
+        <h2 class="section-title">🧾 दुकानदार बिल और रसीद मेकर</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group"><label>दुकान का नाम</label><input type="text" id="shop-name" value="शशांक जनरल स्टोर"></div>
+            <div class="form-group"><label>ग्राहक का नाम</label><input type="text" id="cust-name" placeholder="ग्राहक का नाम"></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px;">
+            <input type="text" id="item-name" placeholder="सामान का नाम">
+            <input type="number" id="item-qty" value="1" placeholder="मात्रा">
+            <input type="number" id="item-price" placeholder="रेट (₹)">
+        </div>
+        <button class="btn" onclick="addBillItem()">+ सामान जोड़ें</button>
+        <div class="result-box">
+            <h3 id="prev-shop" style="text-align:center; color:#1e3a8a;">शशांक जनरल स्टोर</h3>
+            <p id="prev-date" style="text-align:center; font-size:0.85rem; color:#64748b;"></p>
+            <p><strong>ग्राहक:</strong> <span id="prev-cust">-</span></p>
+            <table><thead><tr><th>सामान</th><th>मात्रा</th><th>रेट</th><th>कुल</th></tr></thead><tbody id="bill-items"></tbody></table>
+            <h3 style="text-align:right; margin-top:10px; color:#16a34a;">कुल योग: ₹<span id="bill-total">0</span></h3>
+        </div>
+        <button class="btn btn-success" onclick="downloadBillImage()">📥 रसीद (Image) डाउनलोड करें</button>
+        <button class="btn" style="background:#64748b;" onclick="resetBill()">नया बिल बनाएं</button>
+    </div>
+
+    <div id="photo-tool" class="tool-section">
+        <button class="back-btn" onclick="goHome()">← सभी टूल्स पर जाएं</button>
+        <h2 class="section-title">📸 सरकारी फॉर्म फोटो व सिग्नेचर रिसाइज़र</h2>
+        <div class="form-group"><label>फोटो या सिग्नेचर चुनें</label><input type="file" id="photo-input" accept="image/*"></div>
+        <div class="form-group">
+            <label>किसके लिए साइज बनाना है?</label>
+            <select id="photo-preset">
+                <option value="photo">पासपोर्ट फोटो (20KB से 50KB के बीच)</option>
+                <option value="sign">सिग्नेचर / हस्ताक्षर (10KB से 20KB के बीच)</option>
+            </select>
+        </div>
+        <button class="btn" onclick="processImage()">फोटो तैयार करें</button>
+        <div id="photo-result" class="result-box" style="display:none; text-align:center;">
+            <p id="photo-info" style="font-weight:bold; color:#16a34a; margin-bottom:10px;"></p>
+            <img id="photo-preview" style="max-width:200px; border:1px solid #ccc; margin-bottom:10px;"><br>
+            <a id="photo-download" class="btn btn-success" style="display:inline-block; text-decoration:none;" download="resized-photo.jpg">📥 डाउनलोड करें</a>
+        </div>
+    </div>
+
+    <div id="card-tool" class="tool-section">
+        <button class="back-btn" onclick="goHome()">← सभी टूल्स पर जाएं</button>
+        <h2 class="section-title">💌 हिंदी निमंत्रण कार्ड मेकर</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+                <label>कार्यक्रम चुनें</label>
+                <select id="card-event" onchange="drawCard()">
+                    <option value="शुभ विवाह निमंत्रण">शुभ विवाह निमंत्रण</option>
+                    <option value="गृह प्रवेश समारोह">गृह प्रवेश समारोह</option>
+                    <option value="जन्मदिन निमंत्रण">जन्मदिन निमंत्रण</option>
+                    <option value="पूजा एवं भंडारा">पूजा एवं भंडारा</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>कार्ड का रंग</label>
+                <select id="card-theme" onchange="drawCard()">
+                    <option value="red">शाही लाल व सुनहरा</option>
+                    <option value="orange">केसरिया व पीला</option>
+                    <option value="blue">नीला व सफेद</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group"><label>मुख्य नाम</label><input type="text" id="card-names" value="चि. राहुल संग सौ. प्रिया" oninput="drawCard()"></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group"><label>दिनांक</label><input type="text" id="card-date" value="15 फरवरी 2026" oninput="drawCard()"></div>
+            <div class="form-group"><label>समय</label><input type="text" id="card-time" value="रात्रि 8:00 बजे" oninput="drawCard()"></div>
+        </div>
+        <div class="form-group"><label>स्थान (पता)</label><input type="text" id="card-venue" value="रॉयल गार्डन, बोरिंग रोड, पटना" oninput="drawCard()"></div>
+        <div class="form-group"><label>निवेदक</label><input type="text" id="card-host" value="समस्त शशांक परिवार" oninput="drawCard()"></div>
+        <div style="text-align:center;"><canvas id="invite-canvas" width="500" height="650"></canvas></div>
+        <button class="btn btn-success" onclick="downloadCard()">📥 निमंत्रण कार्ड डाउनलोड करें</button>
+    </div>
+
+    <div id="voice-tool" class="tool-section">
+        <button class="back-btn" onclick="goHome()">← सभी टूल्स पर जाएं</button>
+        <h2 class="section-title">🎙️ बोलकर हिंदी लिखें (Voice Typing)</h2>
+        <p style="text-align:center; color:#64748b;">नीचे माइक बटन दबाएं और स्पष्ट हिंदी में बोलें</p>
+        <button id="mic-btn" class="mic-btn" onclick="toggleVoice()">🎙️</button>
+        <p id="voice-status" style="text-align:center; font-weight:bold; margin-bottom:10px;">माइक बंद है</p>
+        <textarea id="voice-text" rows="5" placeholder="यहाँ आपका बोला हुआ हिंदी टेक्स्ट लिखा जाएगा..."></textarea>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top:10px;">
+            <button class="btn" onclick="copyVoiceText()">📋 टेक्स्ट कॉपी करें</button>
+            <button class="btn btn-success" onclick="shareWhatsApp()">📲 WhatsApp पर भेजें</button>
+        </div>
+    </div>
+
+    <div class="ad-box">📢 विज्ञापन स्थान (Google AdSense Bottom Banner)</div>
+</div>
+
+<footer>
+    Created by <strong>शशांक कुमार</strong> © 2026 | सभी अधिकार सुरक्षित
+</footer>
+
+<script>
+    function openTool(id) {
+        document.getElementById('home-menu').style.display = 'none';
+        document.querySelectorAll('.tool-section').forEach(el => el.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if(id === 'card-tool') drawCard();
+        window.scrollTo(0, 0);
+    }
+    function goHome() {
+        document.querySelectorAll('.tool-section').forEach(el => el.classList.remove('active'));
+        document.getElementById('home-menu').style.display = 'block';
+        window.scrollTo(0, 0);
+    }
+    function calcLand() {
+        const kathaSqft = parseFloat(document.getElementById('katha-sqft').value);
+        const val = parseFloat(document.getElementById('land-val').value) || 0;
+        const unit = document.getElementById('land-unit').value;
+        const rate = parseFloat(document.getElementById('land-rate').value) || 0;
+        let totalSqft = 0;
+        if (unit === 'sqft') totalSqft = val;
+        else if (unit === 'katha') totalSqft = val * kathaSqft;
+        else if (unit === 'bigha') totalSqft = val * 20 * kathaSqft;
+        else if (unit === 'dhur') totalSqft = val * (kathaSqft / 20);
+        else if (unit === 'decimal') totalSqft = val * 435.6;
+        const katha = totalSqft / kathaSqft;
+        const bigha = katha / 20;
+        const dhur = katha * 20;
+        const decimal = totalSqft / 435.6;
+        const totalPrice = katha * rate;
+        let html = `<h4>📊 जमीन का पूरा हिसाब:</h4><p>• <strong>बीघा (Bigha):</strong> ${bigha.toFixed(4)}</p><p>• <strong>कट्ठा (Katha):</strong> ${katha.toFixed(4)}</p><p>• <strong>धुर (Dhur):</strong> ${dhur.toFixed(2)}</p><p>• <strong>डिसमिल (Decimal):</strong> ${decimal.toFixed(4)}</p><p>• <strong>वर्ग फीट (Sq. Ft.):</strong> ${totalSqft.toFixed(2)}</p>`;
+        if (rate > 0) html += `<h3 style="color:#16a34a; margin-top:10px;">💰 कुल कीमत: ₹${totalPrice.toLocaleString('en-IN', {maximumFractionDigits: 0})}</h3>`;
+        const resBox = document.getElementById('land-result');
+        resBox.innerHTML = html;
+        resBox.style.display = 'block';
+    }
+    let billItems = [];
+    document.getElementById('prev-date').innerText = "दिनांक: " + new Date().toLocaleDateString('hi-IN');
+    function addBillItem() {
+        const shop = document.getElementById('shop-name').value || "मेरी दुकान";
+        const cust = document.getElementById('cust-name').value || "नकद ग्राहक";
+        const name = document.getElementById('item-name').value;
+        const qty = parseFloat(document.getElementById('item-qty').value) || 1;
+        const price = parseFloat(document.getElementById('item-price').value) || 0;
+        if (!name || price <= 0) { alert("कृपया सामान का नाम और सही रेट डालें!"); return; }
+        document.getElementById('prev-shop').innerText = shop;
+        document.getElementById('prev-cust').innerText = cust;
+        billItems.push({ name, qty, price, total: qty * price });
+        document.getElementById('item-name').value = '';
+        document.getElementById('item-price').value = '';
+        renderBill();
+    }
+    function renderBill() {
+        const tbody = document.getElementById('bill-items');
+        tbody.innerHTML = '';
+        let grandTotal = 0;
+        billItems.forEach(item => {
+            grandTotal += item.total;
+            tbody.innerHTML += `<tr><td>${item.name}</td><td>${item.qty}</td><td>₹${item.price}</td><td>₹${item.total}</td></tr>`;
+        });
+        document.getElementById('bill-total').innerText = grandTotal.toLocaleString('en-IN');
+    }
+    function resetBill() { billItems = []; renderBill(); }
+    function downloadBillImage() {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = 500; canvas.height = 300 + (billItems.length * 35);
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = "#1e3a8a"; ctx.lineWidth = 4; ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+        ctx.fillStyle = "#1e3a8a"; ctx.font = "bold 24px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(document.getElementById('prev-shop').innerText, 250, 55);
+        ctx.fillStyle = "#475569"; ctx.font = "14px sans-serif";
+        ctx.fillText(document.getElementById('prev-date').innerText, 250, 80);
+        ctx.textAlign = "left"; ctx.fillStyle = "#000"; ctx.font = "bold 16px sans-serif";
+        ctx.fillText("ग्राहक: " + document.getElementById('prev-cust').innerText, 30, 115);
+        ctx.fillText("सामान                  मात्रा        रेट        कुल", 30, 150);
+        ctx.beginPath(); ctx.moveTo(30, 160); ctx.lineTo(470, 160); ctx.stroke();
+        let y = 190; ctx.font = "15px sans-serif";
+        billItems.forEach(item => {
+            ctx.fillText(item.name.substring(0, 18), 30, y);
+            ctx.fillText(item.qty.toString(), 220, y);
+            ctx.fillText("₹" + item.price, 300, y);
+            ctx.fillText("₹" + item.total, 390, y);
+            y += 35;
+        });
+        ctx.beginPath(); ctx.moveTo(30, y - 15); ctx.lineTo(470, y - 15); ctx.stroke();
+        ctx.fillStyle = "#16a34a"; ctx.font = "bold 20px sans-serif";
+        ctx.fillText("कुल योग: ₹" + document.getElementById('bill-total').innerText, 280, y + 20);
+        const link = document.createElement('a'); link.download = 'bill-receipt.png'; link.href = canvas.toDataURL(); link.click();
+    }
+    function processImage() {
+        const fileInput = document.getElementById('photo-input');
+        const preset = document.getElementById('photo-preset').value;
+        if (!fileInput.files || !fileInput.files[0]) { alert("कृपया पहले कोई फोटो चुनें!"); return; }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const targetW = preset === 'photo' ? 300 : 280;
+                const targetH = preset === 'photo' ? 360 : 100;
+                canvas.width = targetW; canvas.height = targetH;
+                ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, targetW, targetH);
+                ctx.drawImage(img, 0, 0, targetW, targetH);
+                let quality = 0.85;
+                let dataUrl = canvas.toDataURL('image/jpeg', quality);
+                const maxKB = preset === 'photo' ? 48 : 19;
+                while (Math.round((dataUrl.length * 3) / 4 / 1024) > maxKB && quality > 0.1) {
+                    quality -= 0.05;
+                    dataUrl = canvas.toDataURL('image/jpeg', quality);
+                }
+                const finalKB = Math.round((dataUrl.length * 3) / 4 / 1024);
+                document.getElementById('photo-info').innerText = `✅ तैयार साइज: ${finalKB} KB`;
+                document.getElementById('photo-preview').src = dataUrl;
+                document.getElementById('photo-download').href = dataUrl;
+                document.getElementById('photo-result').style.display = 'block';
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+    }
+    function drawCard() {
+        const canvas = document.getElementById('invite-canvas');
+        const ctx = canvas.getContext('2d');
+        const theme = document.getElementById('card-theme').value;
+        const eventName = document.getElementById('card-event').value;
+        const names = document.getElementById('card-names').value;
+        const date = document.getElementById('card-date').value;
+        const time = document.getElementById('card-time').value;
+        const venue = document.getElementById('card-venue').value;
+        const host = document.getElementById('card-host').value;
+        let bg1 = "#7f1d1d", bg2 = "#b91c1c", accent = "#fde047";
+        if (theme === 'orange') { bg1 = "#9a3412"; bg2 = "#ea580c"; accent = "#fef08a"; }
+        if (theme === 'blue') { bg1 = "#1e3a8a"; bg2 = "#2563eb"; accent = "#ffffff"; }
+        const grad = ctx.createLinearGradient(0, 0, 500, 650);
+        grad.addColorStop(0, bg1); grad.addColorStop(1, bg2);
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, 500, 650);
+        ctx.strokeStyle = accent; ctx.lineWidth = 6; ctx.strokeRect(20, 20, 460, 610);
+        ctx.lineWidth = 2; ctx.strokeRect(30, 30, 440, 590);
+        ctx.fillStyle = accent; ctx.textAlign = "center"; ctx.font = "bold 22px sans-serif";
+        ctx.fillText("॥ श्री गणेशाय नमः ॥", 250, 80);
+        ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px sans-serif"; ctx.fillText(eventName, 250, 145);
+        ctx.fillStyle = accent; ctx.font = "bold 28px sans-serif"; ctx.fillText(names, 250, 235);
+        ctx.fillStyle = "#ffffff"; ctx.font = "18px sans-serif"; ctx.fillText("आपको सपरिवार सादर आमंत्रित करते हैं", 250, 295);
+        ctx.font = "bold 20px sans-serif";
+        ctx.fillText("📅 दिनांक: " + date, 250, 370);
+        ctx.fillText("⏰ समय: " + time, 250, 415);
+        ctx.fillText("📍 स्थान: " + venue, 250, 460);
+        ctx.fillStyle = accent; ctx.font = "bold 20px sans-serif"; ctx.fillText("निवेदक: " + host, 250, 555);
+    }
+    function downloadCard() {
+        const canvas = document.getElementById('invite-canvas');
+        const link = document.createElement('a'); link.download = 'hindi-invitation-card.png'; link.href = canvas.toDataURL(); link.click();
+    }
+    let recognition;
+    let isListening = false;
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SpeechRecognition();
+        recognition.lang = 'hi-IN'; recognition.continuous = true; recognition.interimResults = true;
+        recognition.onresult = function(event) {
+            let finalTranscript = '';
+            for (let i = event.resultIndex; i < event.results.length; ++i) {
+                if (event.results[i].isFinal) finalTranscript += event.results[i].transcript + ' ';
+            }
+            if (finalTranscript) document.getElementById('voice-text').value += finalTranscript;
+        };
+        recognition.onend = function() { if (isListening) recognition.start(); };
+    }
+    function toggleVoice() {
+        if (!recognition) { alert("कृपया Google Chrome इस्तेमाल करें।"); return; }
+        const btn = document.getElementById('mic-btn');
+        const status = document.getElementById('voice-status');
+        if (!isListening) {
+            recognition.start(); isListening = true;
+            btn.classList.add('listening'); status.innerText = "🔴 सुन रहा है... हिंदी में बोलें";
+        } else {
+            isListening = false; recognition.stop();
+            btn.classList.remove('listening'); status.innerText = "माइक बंद है";
+        }
+    }
+    function copyVoiceText() {
+        const text = document.getElementById('voice-text');
+        text.select(); document.execCommand('copy'); alert("टेक्स्ट कॉपी हो गया है!");
+    }
+    function shareWhatsApp() {
+        const text = encodeURIComponent(document.getElementById('voice-text').value);
+        if (!text) { alert("पहले कुछ बोलकर लिखें!"); return; }
+        window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+</script>
+</body>
+</html>

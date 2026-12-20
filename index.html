@@ -383,7 +383,10 @@ function resetBill() { billItems = []; renderBill(); }
         ctx.fillStyle = accent; ctx.textAlign = "center"; ctx.font = "bold 22px sans-serif";
         ctx.fillText("॥ श्री गणेशाय नमः ॥", 250, 80);
         ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px sans-serif"; ctx.fillText(eventName, 250, 145);
-        ctx.fillStyle = accent; ctx.font = "bold 28px sans-serif"; ctx.fillText(names, 250, 235);
+                ctx.fillStyle = accent;
+        ctx.font = "bold 28px sans-serif";
+        wrapCardText(ctx, names, canvas.width / 2, 330, canvas.width - 70, 36);
+
         ctx.fillStyle = "#ffffff"; ctx.font = "18px sans-serif"; ctx.fillText("आपको सपरिवार सादर आमंत्रित करते हैं", 250, 295);
         ctx.font = "bold 20px sans-serif";
         ctx.fillText("📅 दिनांक: " + date, 250, 370);

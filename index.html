@@ -135,7 +135,7 @@
             <h3 id="prev-shop" style="text-align:center; color:#1e3a8a;">शशांक जनरल स्टोर</h3>
             <p id="prev-date" style="text-align:center; font-size:0.85rem; color:#64748b;"></p>
             <p><strong>ग्राहक:</strong> <span id="prev-cust">-</span></p>
-            <table><thead><tr><th>सामान</th><th>मात्रा</th><th>रेट</th><th>कुल</th></tr></thead><tbody id="bill-items"></tbody></table>
+            <table><thead><tr><th>सामान</th><th>मात्रा</th><th>रेट</th><th>कुल</th><th>हटाएँ</th></tr></thead><tbody id="bill-items"></tbody></table>
             <h3 style="text-align:right; margin-top:10px; color:#16a34a;">कुल योग: ₹<span id="bill-total">0</span></h3>
         </div>
         <button class="btn btn-success" onclick="downloadBillImage()">📥 रसीद (Image) डाउनलोड करें</button>
@@ -273,16 +273,23 @@
         renderBill();
     }
     function renderBill() {
-        const tbody = document.getElementById('bill-items');
-        tbody.innerHTML = '';
-        let grandTotal = 0;
-        billItems.forEach(item => {
-            grandTotal += item.total;
-            tbody.innerHTML += `<tr><td>${item.name}</td><td>${item.qty}</td><td>₹${item.price}</td><td>₹${item.total}</td></tr>`;
-        });
-        document.getElementById('bill-total').innerText = grandTotal.toLocaleString('en-IN');
-    }
-    function resetBill() { billItems = []; renderBill(); }
+    const tbody = document.getElementById('bill-items');
+    tbody.innerHTML = '';
+    let grandTotal = 0;
+    billItems.forEach((item, index) => {
+        grandTotal += item.total;
+        tbody.innerHTML += `<tr><td>${item.name}</td><td>${item.qty}</td><td>₹${item.price}</td><td>₹${item.total}</td><td><button onclick="removeBillItem(${index})" style="background:#ef4444; color:white; border:none; border-radius:4px; padding:2px 6px; cursor:pointer;">❌</button></td></tr>`;
+    });
+    document.getElementById('bill-total').innerText = grandTotal.toLocaleString('en-IN');
+}
+
+function removeBillItem(index) {
+    billItems.splice(index, 1);
+    renderBill();
+}
+
+function resetBill() { billItems = []; renderBill(); }
+
     function downloadBillImage() {
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d');

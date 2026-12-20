@@ -4,7 +4,8 @@
     <meta name="google-site-verification" content="AcLE7eURlBVz8QkglHjWRcj6COMo-2xIf4CmiBf6nIA" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> bharat suvidha - All-in-One हिंदी टूल्स</title>
+    <title> भारत सुविधा (Bharat Suvidha)
+- All-in-One हिंदी टूल्स</title>
     <style>
         :root {
             --primary: #2563eb;
@@ -51,7 +52,8 @@
 <body>
 
 <header>
-    <h1>🇮🇳 bharat suvidha </h1>
+    <h1>🇮🇳 भारत सुविधा (Bharat Suvidha)
+</h1>
     <p>रोज़मर्रा के ज़रूरी कामों के लिए 5 आसान हिंदी टूल्स</p>
 </header>
 
@@ -105,6 +107,9 @@
                     <option value="dhur">धुर (Dhur)</option>
                     <option value="decimal">डिसमिल (Decimal)</option>
                     <option value="sqft">वर्ग फीट (Sq. Ft.)</option>
+                    <option value="acre">एकड़ (Acre)</option>
+<option value="hectare">हेक्टेयर (Hectare)</option>
+
                 </select>
             </div>
         </div>
@@ -233,12 +238,19 @@
         else if (unit === 'bigha') totalSqft = val * 20 * kathaSqft;
         else if (unit === 'dhur') totalSqft = val * (kathaSqft / 20);
         else if (unit === 'decimal') totalSqft = val * 435.6;
+            else if (unit === 'acre') totalSqft = val * 43560;
+    else if (unit === 'hectare') totalSqft = val * 107639.1;
+
         const katha = totalSqft / kathaSqft;
         const bigha = katha / 20;
         const dhur = katha * 20;
         const decimal = totalSqft / 435.6;
+            const acre = totalSqft / 43560;
+    const hectare = totalSqft / 107639.1;
+
         const totalPrice = katha * rate;
-        let html = `<h4>📊 जमीन का पूरा हिसाब:</h4><p>• <strong>बीघा (Bigha):</strong> ${bigha.toFixed(4)}</p><p>• <strong>कट्ठा (Katha):</strong> ${katha.toFixed(4)}</p><p>• <strong>धुर (Dhur):</strong> ${dhur.toFixed(2)}</p><p>• <strong>डिसमिल (Decimal):</strong> ${decimal.toFixed(4)}</p><p>• <strong>वर्ग फीट (Sq. Ft.):</strong> ${totalSqft.toFixed(2)}</p>`;
+            let html = `<h4>📊 जमीन का पूरा हिसाब:</h4><p>• <strong>बीघा (Bigha):</strong> ${bigha.toFixed(4)}</p><p>• <strong>कट्ठा (Katha):</strong> ${katha.toFixed(4)}</p><p>• <strong>धुर (Dhur):</strong> ${dhur.toFixed(2)}</p><p>• <strong>डिसमिल (Decimal):</strong> ${decimal.toFixed(4)}</p><p>• <strong>एकड़ (Acre):</strong> ${acre.toFixed(4)}</p><p>• <strong>हेक्टेयर (Hectare):</strong> ${hectare.toFixed(4)}</p><p>• <strong>वर्ग फीट (Sq. Ft.):</strong> ${totalSqft.toFixed(2)}</p>`;
+
         if (rate > 0) html += `<h3 style="color:#16a34a; margin-top:10px;">💰 कुल कीमत: ₹${totalPrice.toLocaleString('en-IN', {maximumFractionDigits: 0})}</h3>`;
         const resBox = document.getElementById('land-result');
         resBox.innerHTML = html;

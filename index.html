@@ -192,6 +192,8 @@
         <div class="form-group"><label>निवेदक</label><input type="text" id="card-host" value="समस्त शशांक परिवार" oninput="drawCard()"></div>
         <div style="text-align:center;"><canvas id="invite-canvas" width="500" height="650"></canvas></div>
         <button class="btn btn-success" onclick="downloadCard()">📥 निमंत्रण कार्ड डाउनलोड करें</button>
+        <button class="btn" style="background:#25D366; margin-top:8px;" onclick="shareCardWhatsApp()">📲 WhatsApp पर विवरण भेजें</button>
+
     </div>
 
     <div id="voice-tool" class="tool-section">
@@ -418,6 +420,18 @@ function resetBill() { billItems = []; renderBill(); }
         if (!text) { alert("पहले कुछ बोलकर लिखें!"); return; }
         window.open(`https://wa.me/?text=${text}`, '_blank');
     }
+    function shareCardWhatsApp() {
+    const eventName = document.getElementById('card-event').value;
+    const names = document.getElementById('card-names').value;
+    const date = document.getElementById('card-date').value;
+    const time = document.getElementById('card-time').value;
+    const venue = document.getElementById('card-venue').value;
+    const host = document.getElementById('card-host').value;
+    const msg = "*॥ श्री गणेशाय नमः ॥*\n*" + eventName + "*\n\n*" + names + "*\nआपको सपरिवार सादर आमंत्रित करते हैं।\n\n📅 *दिनांक:* " + date + "\n⏰ *समय:* " + time + "\n📍 *स्थान:* " + venue + "\n\n*निवेदक:* " + host;
+    const waUrl = "https://wa.me" + "?text=" + encodeURIComponent(msg);
+    window.open(waUrl, '_blank');
+}
+
 </script>
 </body>
 </html>

@@ -381,9 +381,29 @@ function resetBill() { billItems = []; renderBill(); }
         ctx.font = "bold 20px sans-serif";
         ctx.fillText("📅 दिनांक: " + date, 250, 370);
         ctx.fillText("⏰ समय: " + time, 250, 415);
-        ctx.fillText("📍 स्थान: " + venue, 250, 460);
-        ctx.fillStyle = accent; ctx.font = "bold 20px sans-serif"; ctx.fillText("निवेदक: " + host, 250, 555);
+            let nextY = wrapCardText(ctx, "📍 स्थान: " + venue, canvas.width / 2, 470, canvas.width - 80, 28);
+    ctx.fillStyle = accent;
+    ctx.font = "bold 20px sans-serif";
+    wrapCardText(ctx, "निवेदक: " + host, canvas.width / 2, Math.max(nextY + 25, 530), canvas.width - 80, 28);
+   }
+    function wrapCardText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = text.split(' ');
+    let line = '';
+    for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+            ctx.fillText(line.trim(), x, y);
+            line = words[n] + ' ';
+            y += lineHeight;
+        } else {
+            line = testLine;
+        }
     }
+    ctx.fillText(line.trim(), x, y);
+    return y + lineHeight;
+}
+
     function downloadCard() {
         const canvas = document.getElementById('invite-canvas');
         const link = document.createElement('a'); link.download = 'hindi-invitation-card.png'; link.href = canvas.toDataURL(); link.click();

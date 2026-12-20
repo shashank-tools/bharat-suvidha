@@ -400,19 +400,30 @@ function resetBill() { billItems = []; renderBill(); }
     const words = text.split(' ');
     let line = '';
     for (let n = 0; n < words.length; n++) {
-        const testLine = line + words[n] + ' ';
-        const metrics = ctx.measureText(testLine);
-        if (metrics.width > maxWidth && n > 0) {
-            ctx.fillText(line.trim(), x, y);
-            line = words[n] + ' ';
-            y += lineHeight;
-        } else {
-            line = testLine;
+        let word = words[n];
+        if (ctx.measureText(word).width > maxWidth) {
+            if (line !== '') { ctx.fillText(line.trim(), x, y); y += lineHeight; line = ''; }
+            let temp = '';
+            for (let ch of word) {
+                if (ctx.measureText(temp + ch).width > maxWidth) {
+                    ctx.fillText(temp, x, y); y += lineHeight; temp = ch;
+                } else { temp += ch; }
+            }
+            line = temp + ' ';
+            continue;
         }
+        const testLine = line + word + ' ';
+        if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+            ctx.fillText(line.trim(), x, y);
+            line = word + ' ';
+            y += lineHeight;
+        } else { line = testLine; }
     }
     ctx.fillText(line.trim(), x, y);
     return y + lineHeight;
 }
+
+
 
     function downloadCard() {
         const canvas = document.getElementById('invite-canvas');

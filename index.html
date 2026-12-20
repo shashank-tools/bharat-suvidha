@@ -197,6 +197,10 @@
         </div>
         <div class="form-group"><label>स्थान (पता)</label><input type="text" id="card-venue" value="रॉयल गार्डन, बोरिंग रोड, पटना" oninput="drawCard()"></div>
         <div class="form-group"><label>निवेदक</label><input type="text" id="card-host" value="समस्त शशांक परिवार" oninput="drawCard()"></div>
+        <div class="form-group"><label>माता-पिता / दादा-दादी का नाम (वैकल्पिक)</label><input type="text" id="card-parents" placeholder="उदा. श्री रामप्रसाद शर्मा एवं श्रीमती सीता देवी" oninput="drawCard()"></div>
+<div class="form-group"><label>स्वागतकर्ता / दर्शनाभिलाषी (वैकल्पिक)</label><input type="text" id="card-welcomer" placeholder="उदा. समस्त शर्मा परिवार एवं मित्रगण" oninput="drawCard()"></div>
+<div class="form-group"><label>संपर्क मोबाइल नंबर (वैकल्पिक)</label><input type="tel" id="card-mobile" placeholder="उदा. 9876543210" oninput="drawCard()"></div>
+
         <div style="text-align:center;"><canvas id="invite-canvas" width="500" height="650"></canvas></div>
         <button class="btn btn-success" onclick="downloadCard()">📥 निमंत्रण कार्ड डाउनलोड करें</button>
         <button class="btn" style="background:#25D366; margin-top:8px;" onclick="shareCardWhatsApp()">📲 WhatsApp पर विवरण भेजें</button>
@@ -372,6 +376,10 @@ function resetBill() { billItems = []; renderBill(); }
         const time = document.getElementById('card-time').value;
         const venue = document.getElementById('card-venue').value;
         const host = document.getElementById('card-host').value;
+            const parents = document.getElementById('card-parents').value;
+    const welcomer = document.getElementById('card-welcomer').value;
+    const mobile = document.getElementById('card-mobile').value;
+
         let bg1 = "#7f1d1d", bg2 = "#b91c1c", accent = "#fde047";
         if (theme === 'orange') { bg1 = "#9a3412"; bg2 = "#ea580c"; accent = "#fef08a"; }
         if (theme === 'blue') { bg1 = "#1e3a8a"; bg2 = "#2563eb"; accent = "#ffffff"; }
@@ -395,6 +403,20 @@ function resetBill() { billItems = []; renderBill(); }
     ctx.fillStyle = accent;
     ctx.font = "bold 20px sans-serif";
     wrapCardText(ctx, "निवेदक: " + host, canvas.width / 2, Math.max(nextY + 25, 530), canvas.width - 80, 28);
+            let extraY = Math.max(nextY + 55, 560);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "17px sans-serif";
+    if (parents.trim() !== "") {
+        extraY = wrapCardText(ctx, "माता-पिता: " + parents, canvas.width / 2, extraY, canvas.width - 80, 24);
+    }
+    if (welcomer.trim() !== "") {
+        extraY = wrapCardText(ctx, "स्वागतकर्ता: " + welcomer, canvas.width / 2, extraY, canvas.width - 80, 24);
+    }
+    if (mobile.trim() !== "") {
+        ctx.fillStyle = accent;
+        ctx.fillText("📞 संपर्क: " + mobile, canvas.width / 2, extraY + 5);
+    }
+
    }
     function wrapCardText(ctx, text, x, y, maxWidth, lineHeight) {
     const words = text.split(' ');
@@ -471,8 +493,16 @@ function resetBill() { billItems = []; renderBill(); }
     const date = document.getElementById('card-date').value;
     const time = document.getElementById('card-time').value;
     const venue = document.getElementById('card-venue').value;
-    const host = document.getElementById('card-host').value;
-    const msg = "*॥ श्री गणेशाय नमः ॥*\n*" + eventName + "*\n\n*" + names + "*\nआपको सपरिवार सादर आमंत्रित करते हैं।\n\n📅 *दिनांक:* " + date + "\n⏰ *समय:* " + time + "\n📍 *स्थान:* " + venue + "\n\n*निवेदक:* " + host;
+        const host = document.getElementById('card-host').value;
+    const parents = document.getElementById('card-parents').value;
+    const welcomer = document.getElementById('card-welcomer').value;
+    const mobile = document.getElementById('card-mobile').value;
+    let extraMsg = "";
+    if (parents.trim() !== "") extraMsg += "\n👨‍👩‍👧 *माता-पिता:* " + parents;
+    if (welcomer.trim() !== "") extraMsg += "\n🙏 *स्वागतकर्ता:* " + welcomer;
+    if (mobile.trim() !== "") extraMsg += "\n📞 *संपर्क:* " + mobile;
+    const msg = "*॥ श्री गणेशाय नमः ॥*\n*" + eventName + "*\n\n*" + names + "*\nआपको सपरिवार सादर आमंत्रित करते हैं।\n\n📅 *दिनांक:* " + date + "\n⏰ *समय:* " + time + "\n📍 *स्थान:* " + venue + "\n\n*निवेदक:* " + host + extraMsg;
+
     const waUrl = "https://wa.me" + "?text=" + encodeURIComponent(msg);
     window.open(waUrl, '_blank');
 }
